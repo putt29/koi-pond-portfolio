@@ -3,6 +3,7 @@ import { categories, nav, projects, workflow } from './data/content'
 import { socials } from './data/extra'
 import { goTo, useMotion } from './motion/useMotion'
 import About from './sections/About'
+import CloudWelcome from './sections/CloudWelcome'
 import './motion/v2.css'
 import './styles/fonts.css'
 
@@ -42,11 +43,11 @@ export default function App() {
         <section id="opening">
           <div className="hero">
             <div className="wave">
-              <img className="lettering" src="/assets/typography/ratu-putri-dk.webp" alt="Ratu Putri DK" />
+              <CloudWelcome />
+              <p><img src="/assets/typography/ratu-putri-dk.webp" alt="Ratu Putri DK" style={{ width: 'min(900px,92vw)', height: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 8px 14px #0a416899)' }} /></p>
               <h1>Where creativity meets technology.</h1>
             </div>
-            <p>Welcome to my personal portfolio.</p>
-            <button onClick={() => goTo('profile')}>Explore My Portfolio</button>
+            <button onClick={() => goTo('profile')}>Explore Portfolio</button>
           </div>
         </section>
         <About />
