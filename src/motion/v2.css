@@ -1,19 +1,49 @@
-:root{--zoom:1.06;--pan:0%;--reveal:1}
+:root{--reveal:1}
 html{scroll-behavior:auto;background:#0a4168}
 body{color:#f3fbfa}
+.pond{height:100lvh;bottom:auto}
 .pond,#opening>*,.panel,.pad{animation:none!important}
-.pond canvas{scale:var(--zoom);translate:0 var(--pan);opacity:var(--reveal)}
+.pond canvas{opacity:var(--reveal)}
 .fallback{background:radial-gradient(at 30% 30%,#4dc8c4,#279fc1 40%,#0a4168)}
 section{text-shadow:0 1px 10px #0a4168}
 #opening{background:radial-gradient(ellipse at 50% 68%,#0a4168b3,transparent 65%)}
-#opening button,.pad{transition:scale .35s}
-.pad:hover{scale:1.1}
+.hero,.wave{display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.wave{filter:url(#wave)}
 h1{font-size:clamp(1.8rem,4vw,3rem);max-width:none}
 nav{background:#0a4168d9}
-.panel{background:#0a4168e0;transition:translate .35s,border-color .35s}
-.panel:hover{translate:0 -4px}
-button.shot{width:100%;padding:0;background:none;color:#c7f3ef;border:1px dashed #c7f3ef88;border-radius:10px;cursor:zoom-in}
-.wave{display:flex;flex-direction:column;align-items:center;gap:1rem;filter:url(#wave)}
 .lettering{display:block;width:min(920px,92vw);height:auto;object-fit:contain;filter:drop-shadow(0 8px 14px #0a416899)}
-.folio{width:min(920px,100%)}
-.folio .lettering{width:100%}
+.folio{width:min(920px,100%)}.folio .lettering{width:100%}
+.panel{background:#f3fbfaf2;color:#0a4168;text-shadow:none;border:1px solid #c7f3ef;border-radius:22px;box-shadow:0 18px 40px #0a41682e;padding:clamp(1.1rem,3vw,2rem);transition:box-shadow .3s,border-color .3s}
+.panel:hover{border-color:#4dc8c4;box-shadow:0 22px 50px #0a416855}
+.panel h3,.panel .kind{color:#167ca8}.panel h3.big{color:#0a4168}
+.panel .tags li{border-color:#279fc166}
+.about{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:1.2rem;width:min(1240px,100%);align-items:start}
+.about .panel{width:auto;min-width:0}
+.about h2{font-size:clamp(2.2rem,3.6vw,3.4rem)}
+.hello{font:400 1.5rem Newsreader,serif;margin:.6rem 0}
+.about .frame{padding:.6rem;aspect-ratio:3/4;margin:0 .8rem}
+.frame img{border-radius:16px}
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem}
+.socials a{display:grid;grid-template-columns:1fr auto;gap:.2rem;padding:.8rem;border-radius:14px;background:#c7f3ef80;color:#0a4168;text-decoration:none;min-width:0}
+.socials a:hover{box-shadow:0 8px 20px #0a416833}
+.socials b,.socials span{grid-column:1/-1}.socials span{font-size:.72rem;overflow-wrap:anywhere}
+.ico{width:26px;height:26px;object-fit:contain}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.list,.soft{list-style:none;margin-top:.6rem}
+.list li{font:400 1.4rem Newsreader,serif;padding:.45rem 0;border-bottom:1px solid #279fc133}
+.soft{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.soft li{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.8rem .3rem;border-radius:14px;background:#c7f3ef80;font-size:.82rem}
+.soft li:hover{background:#c7f3ef}
+.play iframe{width:100%;border:0;border-radius:14px}
+.open{color:#0a4168;font-weight:600;overflow-wrap:anywhere}
+.links{display:flex;flex-direction:column;gap:.7rem}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;width:min(960px,100%)}
+.cats .cat{width:auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1rem;font:400 1.4rem Newsreader,serif}
+.cat .pad{display:block;width:110px}.cat:nth-child(2) .pad{width:135px}.cat:nth-child(3) .pad{width:92px}
+.cat:hover .pad{filter:brightness(1.2) drop-shadow(0 8px 8px #0a416866)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2rem;width:min(1100px,100%)}
+.grid .panel{width:auto;min-width:0;grid-column:span 6}
+.grid .c2,.grid .c5{grid-column:span 4}.grid .c3,.grid .c4{grid-column:span 2}
+button.shot{width:100%;padding:0;background:#c7f3ef66;color:#167ca8;border:1px dashed #279fc188;border-radius:14px;cursor:zoom-in}
+@media(max-width:1000px){.about{grid-template-columns:1fr 1.3fr}.about>:last-child{grid-column:1/-1}.grid .panel{grid-column:span 6}}
+@media(max-width:640px){.about,.duo{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:1fr 1fr}}

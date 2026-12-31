@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { categories, nav, profile, projects, workflow } from './data/content'
+import { categories, nav, projects, workflow } from './data/content'
+import { socials } from './data/extra'
 import { goTo, useMotion } from './motion/useMotion'
+import About from './sections/About'
 import './motion/v2.css'
 
 const Pond = lazy(() => import('./three/Pond'))
@@ -37,50 +39,50 @@ export default function App() {
       </nav>
       <main>
         <section id="opening">
-          <div className="wave">
-            <img className="lettering" src="/assets/typography/ratu-putri-dk.webp" alt="Ratu Putri DK" />
-            <h1>Where creativity meets technology.</h1>
-          </div>
-          <p>Welcome to my personal portfolio.</p>
-          <button onClick={() => goTo('profile')}>Explore My Portfolio</button>
-        </section>
-        <section id="profile">
-          <div className="panel profile">
-            <div className="photo">{profile.photo ? <img src={profile.photo} alt={profile.name} /> : 'Foto profil menyusul'}</div>
-            <div>
-              <h2>{profile.title}</h2>
-              <p>{profile.bio}</p>
-              <h3>Pendidikan</h3><p>{profile.education}</p>
-              <h3>Pengalaman</h3><p>{profile.experience}</p>
-              <h3>Software</h3><ul className="tags">{profile.software.map((s) => <li key={s}>{s}</li>)}</ul>
+          <div className="hero">
+            <div className="wave">
+              <img className="lettering" src="/assets/typography/ratu-putri-dk.webp" alt="Ratu Putri DK" />
+              <h1>Where creativity meets technology.</h1>
             </div>
+            <p>Welcome to my personal portfolio.</p>
+            <button onClick={() => goTo('profile')}>Explore My Portfolio</button>
           </div>
         </section>
+        <About />
         <section id="contents">
           <h2>Contents</h2>
-          <div className="pads">
-            {categories.map(([label, id]) => <button key={id} className="pad" onClick={() => goTo(id)}><span>{label}</span></button>)}
+          <div className="cats">
+            {categories.map(([label, id]) => (
+              <button key={id} className="panel cat" onClick={() => goTo(id)}>
+                <span className="pad" aria-hidden="true" />
+                {label}
+              </button>
+            ))}
           </div>
         </section>
         <section id="portfolio">
           <h2 className="folio"><img className="lettering" src="/assets/typography/portfolio.webp" alt="Portofolio" /></h2>
-          {projects.map((p) => (
-            <article className="panel" id={p.id} key={p.name}>
-              <button className="shot" aria-label={`Fokus ke ${p.name}`} onClick={(e) => goTo(e.currentTarget.parentElement!)}>
-                {p.image ? <img src={p.image} alt={p.name} loading="lazy" /> : 'Screenshot asli menyusul'}
-              </button>
-              <p className="kind">{p.kind}</p>
-              <h3 className="big">{p.name}</h3>
-              {p.text && <p>{p.text}</p>}
-              {p.tags && <ul className="tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>}
-              {p.steps && <Flow items={p.steps} />}
-            </article>
-          ))}
-          <article className="panel" id="workflow"><h3 className="big">My Workflow</h3><p>Alur proses VAMS-IBR.</p><Flow items={workflow} /></article>
+          <div className="grid">
+            {projects.map((p, i) => (
+              <article className={`panel c${i}`} id={p.id} key={p.name}>
+                <button className="shot" aria-label={`Fokus ke ${p.name}`} onClick={(e) => goTo(e.currentTarget.parentElement!)}>
+                  {p.image ? <img src={p.image} alt={p.name} loading="lazy" /> : 'Screenshot asli menyusul'}
+                </button>
+                <p className="kind">{p.kind}</p>
+                <h3 className="big">{p.name}</h3>
+                {p.text && <p>{p.text}</p>}
+                {p.tags && <ul className="tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>}
+                {p.steps && <Flow items={p.steps} />}
+              </article>
+            ))}
+            <article className="panel c5" id="workflow"><h3 className="big">My Workflow</h3><p>Alur proses VAMS-IBR.</p><Flow items={workflow} /></article>
+          </div>
         </section>
         <section id="contact">
           <h2>Contact</h2>
-          <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <div className="panel links" data-stagger>
+            {socials.map((s) => <a className="open" key={s.name} href={s.url} target="_blank" rel="noopener noreferrer">{s.name}: {s.handle}</a>)}
+          </div>
           <button className="ghost" onClick={() => goTo('opening')}>Kembali ke atas</button>
         </section>
       </main>
