@@ -1,10 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Pause, Play } from 'lucide-react'
 import { categories, nav, profile, projects, workflow } from './data/content'
+import { goTo, useMotion } from './motion/useMotion'
+import './motion/v2.css'
 
 const Pond = lazy(() => import('./three/Pond'))
-const go = (id: string) => document.getElementById(id)?.scrollIntoView()
-const ripple = () => dispatchEvent(new Event('pond:ripple'))
 
 function Flow({ items }: { items: string[] }) {
   return <ol className="flow">{items.map((s) => <li key={s}>{s}</li>)}</ol>
@@ -12,7 +11,8 @@ function Flow({ items }: { items: string[] }) {
 
 export default function App() {
   const [active, setActive] = useState('opening')
-  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [reduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+  useMotion()
 
   useEffect(() => {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) }), { rootMargin: '-45% 0px -54%' })
@@ -22,20 +22,27 @@ export default function App() {
 
   return (
     <>
-      <Suspense fallback={null}><Pond paused={paused} /></Suspense>
+      <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
+        <filter id="wave">
+          <feTurbulence baseFrequency="0.012 0.05" numOctaves="1" />
+          <feDisplacementMap in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+      <Suspense fallback={null}><Pond paused={reduced} /></Suspense>
       <nav aria-label="Utama">
-        {nav.map((n) => <a key={n} href={`#${n.toLowerCase()}`} aria-current={active === n.toLowerCase() || undefined}>{n}</a>)}
-        <button className="icon" onClick={() => setPaused(!paused)} aria-label={paused ? 'Jalankan animasi' : 'Jeda animasi'}>{paused ? <Play size={15} /> : <Pause size={15} />}</button>
+        {nav.map((n) => {
+          const id = n.toLowerCase()
+          return <a key={n} href={`#${id}`} aria-current={active === id || undefined} onClick={(e) => { e.preventDefault(); goTo(id) }}>{n}</a>
+        })}
       </nav>
       <main>
         <section id="opening">
-          <p className="name">{profile.name}</p>
-          <h1>Where creativity meets technology.</h1>
-          <p>Welcome to my personal portfolio.</p>
-          <div className="actions">
-            <button onClick={() => { ripple(); setTimeout(() => go('profile'), paused ? 0 : 800) }}>Explore My Portfolio</button>
-            <button className="ghost" onClick={() => go('profile')}>Skip Intro</button>
+          <div className="wave">
+            <img className="lettering" src="/assets/typography/ratu-putri-dk.webp" alt="Ratu Putri DK" />
+            <h1>Where creativity meets technology.</h1>
           </div>
+          <p>Welcome to my personal portfolio.</p>
+          <button onClick={() => goTo('profile')}>Explore My Portfolio</button>
         </section>
         <section id="profile">
           <div className="panel profile">
@@ -52,14 +59,16 @@ export default function App() {
         <section id="contents">
           <h2>Contents</h2>
           <div className="pads">
-            {categories.map(([label, id]) => <button key={id} className="pad" onClick={() => { ripple(); go(id) }}><span>{label}</span></button>)}
+            {categories.map(([label, id]) => <button key={id} className="pad" onClick={() => goTo(id)}><span>{label}</span></button>)}
           </div>
         </section>
         <section id="portfolio">
-          <h2>Portfolio</h2>
+          <h2 className="folio"><img className="lettering" src="/assets/typography/portfolio.webp" alt="Portofolio" /></h2>
           {projects.map((p) => (
             <article className="panel" id={p.id} key={p.name}>
-              <div className="shot">{p.image ? <img src={p.image} alt={p.name} loading="lazy" /> : 'Screenshot asli menyusul'}</div>
+              <button className="shot" aria-label={`Fokus ke ${p.name}`} onClick={(e) => goTo(e.currentTarget.parentElement!)}>
+                {p.image ? <img src={p.image} alt={p.name} loading="lazy" /> : 'Screenshot asli menyusul'}
+              </button>
               <p className="kind">{p.kind}</p>
               <h3 className="big">{p.name}</h3>
               {p.text && <p>{p.text}</p>}
@@ -72,7 +81,7 @@ export default function App() {
         <section id="contact">
           <h2>Contact</h2>
           <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
-          <button className="ghost" onClick={() => go('opening')}>Kembali ke atas</button>
+          <button className="ghost" onClick={() => goTo('opening')}>Kembali ke atas</button>
         </section>
       </main>
     </>

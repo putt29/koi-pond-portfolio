@@ -1,0 +1,19 @@
+:root{--zoom:1.06;--pan:0%;--reveal:1}
+html{scroll-behavior:auto;background:#0a4168}
+body{color:#f3fbfa}
+.pond,#opening>*,.panel,.pad{animation:none!important}
+.pond canvas{scale:var(--zoom);translate:0 var(--pan);opacity:var(--reveal)}
+.fallback{background:radial-gradient(at 30% 30%,#4dc8c4,#279fc1 40%,#0a4168)}
+section{text-shadow:0 1px 10px #0a4168}
+#opening{background:radial-gradient(ellipse at 50% 68%,#0a4168b3,transparent 65%)}
+#opening button,.pad{transition:scale .35s}
+.pad:hover{scale:1.1}
+h1{font-size:clamp(1.8rem,4vw,3rem);max-width:none}
+nav{background:#0a4168d9}
+.panel{background:#0a4168e0;transition:translate .35s,border-color .35s}
+.panel:hover{translate:0 -4px}
+button.shot{width:100%;padding:0;background:none;color:#c7f3ef;border:1px dashed #c7f3ef88;border-radius:10px;cursor:zoom-in}
+.wave{display:flex;flex-direction:column;align-items:center;gap:1rem;filter:url(#wave)}
+.lettering{display:block;width:min(920px,92vw);height:auto;object-fit:contain;filter:drop-shadow(0 8px 14px #0a416899)}
+.folio{width:min(920px,100%)}
+.folio .lettering{width:100%}
