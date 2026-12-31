@@ -4,6 +4,7 @@ import { socials } from './data/extra'
 import { goTo, useMotion } from './motion/useMotion'
 import About from './sections/About'
 import './motion/v2.css'
+import './styles/fonts.css'
 
 const Pond = lazy(() => import('./three/Pond'))
 
@@ -79,7 +80,7 @@ export default function App() {
           </div>
         </section>
         <section id="contact">
-          <h2>Contact</h2>
+          <h2 className="folio" style={{ width: 'min(650px, 86%)' }}><img className="lettering" src="/assets/typography/contact.webp" alt="Contact" width={1064} height={170} /></h2>
           <div className="panel links" data-stagger>
             {socials.map((s) => <a className="open" key={s.name} href={s.url} target="_blank" rel="noopener noreferrer">{s.name}: {s.handle}</a>)}
           </div>

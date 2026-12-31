@@ -5,6 +5,7 @@ import { photo, playlist, playlistUrl, skills, socials, software } from '../data
 export default function About() {
   return (
     <section id="profile">
+      <h2 className="folio" style={{ width: 'min(620px, 82%)' }}><img className="lettering" src="/assets/typography/profile.webp" alt="Profile" width={1011} height={178} /></h2>
       <div className="about">
         <div className="panel frame"><img src={photo} alt={`Foto ${profile.name}`} /></div>
         <div className="panel" data-stagger>
