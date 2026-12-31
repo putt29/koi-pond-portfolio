@@ -27,7 +27,8 @@ export function useMotion() {
     gsap.to('.hero', { autoAlpha: 0, y: -60, ease: 'none', scrollTrigger: { trigger: '#opening', start: 'top top', end: 'bottom 35%', scrub: true } })
 
     const when = (trigger: Element) => ({ trigger, start: 'top 90%', toggleActions: 'play none none reverse' })
-    all('main h2, .panel').forEach((el) => gsap.from(el, { autoAlpha: 0, y: 50, duration: 0.9, scrollTrigger: when(el) }))
+    // h2 di dalam card sudah dianimasikan oleh [data-stagger], jadi tidak dipilih dua kali
+    all('main section > h2, .panel').forEach((el) => gsap.from(el, { autoAlpha: 0, y: 50, duration: 0.9, scrollTrigger: when(el) }))
     all('[data-stagger]').forEach((el) => gsap.from(el.children, { autoAlpha: 0, y: 20, stagger: 0.09, duration: 0.7, scrollTrigger: when(el) }))
     all('.shot, .frame img').forEach((el) => gsap.fromTo(el, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.1, ease: 'power3.inOut', scrollTrigger: when(el) }))
     gsap.fromTo('.frame', { yPercent: 4 }, { yPercent: -4, ease: 'none', scrollTrigger: { trigger: '.about', scrub: true } })
