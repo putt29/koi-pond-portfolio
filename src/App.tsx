@@ -1,13 +1,15 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { categories, nav, projects, workflow } from './data/content'
-import { socials } from './data/extra'
+import { projects, workflow } from './data/content'
 import { goTo, useMotion } from './motion/useMotion'
 import About from './sections/About'
 import CloudWelcome from './sections/CloudWelcome'
+import Lilies from './sections/Lilies'
 import './motion/v2.css'
+import './styles/profile.css'
 import './styles/fonts.css'
 
 const Pond = lazy(() => import('./three/Pond'))
+const menu = ['Opening', 'Profile', 'Contents', 'Portfolio']
 
 function Flow({ items }: { items: string[] }) {
   return <ol className="flow">{items.map((s) => <li key={s}>{s}</li>)}</ol>
@@ -34,7 +36,7 @@ export default function App() {
       </svg>
       <Suspense fallback={null}><Pond paused={reduced} /></Suspense>
       <nav aria-label="Utama">
-        {nav.map((n) => {
+        {menu.map((n) => {
           const id = n.toLowerCase()
           return <a key={n} href={`#${id}`} aria-current={active === id || undefined} onClick={(e) => { e.preventDefault(); goTo(id) }}>{n}</a>
         })}
@@ -53,20 +55,13 @@ export default function App() {
         <About />
         <section id="contents">
           <h2>Contents</h2>
-          <div className="cats">
-            {categories.map(([label, id]) => (
-              <button key={id} className="panel cat" onClick={() => goTo(id)}>
-                <span className="pad" aria-hidden="true" />
-                {label}
-              </button>
-            ))}
-          </div>
+          <Lilies />
         </section>
         <section id="portfolio">
           <h2 className="folio"><img className="lettering" src="/assets/typography/portfolio.webp" alt="Portofolio" /></h2>
           <div className="grid">
             {projects.map((p, i) => (
-              <article className={`panel c${i}`} id={p.id} key={p.name}>
+              <article className={`panel c${i}`} id={`project-${i}`} key={p.name}>
                 <button className="shot" aria-label={`Fokus ke ${p.name}`} onClick={(e) => goTo(e.currentTarget.parentElement!)}>
                   {p.image ? <img src={p.image} alt={p.name} loading="lazy" /> : 'Screenshot asli menyusul'}
                 </button>
@@ -79,13 +74,6 @@ export default function App() {
             ))}
             <article className="panel c5" id="workflow"><h3 className="big">My Workflow</h3><p>Alur proses VAMS-IBR.</p><Flow items={workflow} /></article>
           </div>
-        </section>
-        <section id="contact">
-          <h2 className="folio" style={{ width: 'min(650px, 86%)' }}><img className="lettering" src="/assets/typography/contact.webp" alt="Contact" width={1064} height={170} /></h2>
-          <div className="panel links" data-stagger>
-            {socials.map((s) => <a className="open" key={s.name} href={s.url} target="_blank" rel="noopener noreferrer">{s.name}: {s.handle}</a>)}
-          </div>
-          <button className="ghost" onClick={() => goTo('opening')}>Kembali ke atas</button>
         </section>
       </main>
     </>

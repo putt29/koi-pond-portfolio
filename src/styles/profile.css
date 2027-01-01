@@ -1,0 +1,27 @@
+#profile{display:block;padding:0}
+.pinbox{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:4.5rem 0 1rem;overflow:hidden}
+.pinbox>.folio{align-self:center}
+.track{display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory}
+.slide{flex:0 0 100%;min-width:0;display:flex;justify-content:center;scroll-snap-align:center;padding:.5rem 1rem 1.2rem}
+.slide>.panel{width:min(860px,100%);min-width:0}
+.about-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1.6rem;align-items:center}
+.about-card img{aspect-ratio:3/4;height:auto;border-radius:18px}
+.about-card h2{font-size:clamp(2rem,4vw,3.4rem)}
+.band{background:#0a4168;border-radius:16px;padding:1rem;margin-bottom:.8rem;display:flex;justify-content:center}
+.band img{width:min(380px,90%);height:auto}
+.cv{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
+.cv a{padding:.7rem 1.4rem;border-radius:99px;border:1px solid #0a4168;color:#0a4168;text-decoration:none}
+.cv a:first-child{background:#e8552d;border-color:#e8552d;color:#061f3d}
+.lilies{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(.8rem,4vw,3rem);width:min(980px,100%)}
+.lily{position:relative;aspect-ratio:1;max-width:43vw;padding:0;border:0;background:none;color:#fff;transition:none;filter:drop-shadow(8px 14px 10px #03213a88)}
+.lily:hover{transform:none;filter:drop-shadow(8px 14px 10px #03213a88) brightness(1.15)}
+.lily:nth-child(2){margin-top:7rem}.lily:nth-child(3){margin-top:-2rem}
+.lily svg{width:100%;height:100%;overflow:visible}
+.lily span{position:absolute;top:52%;left:10%;right:10%;font-size:clamp(1rem,2.2vw,1.5rem);line-height:1.15;text-shadow:0 1px 4px #062b18,0 0 10px #062b18}
+@media(max-width:640px){.about-card{grid-template-columns:1fr}.about-card img{width:min(210px,70%);margin:0 auto}.lily:nth-child(n){margin-top:0}}
+@media(min-width:900px) and (min-height:640px) and (prefers-reduced-motion:no-preference){
+.pinbox{height:100svh}
+.track{overflow:visible;width:max-content;scroll-snap-type:none}
+.slide{flex:0 0 100vw}
+.slide>.panel{max-height:calc(100svh - 230px);overflow:auto}
+}

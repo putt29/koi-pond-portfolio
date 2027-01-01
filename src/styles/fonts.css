@@ -1,5 +1,4 @@
-/* Taruh file font di public/assets/fonts/. Selama belum ada, dipakai Newsreader dan Figtree. */
-@font-face{font-family:'Olivare Base';src:url('/assets/fonts/olivare-base.woff2') format('woff2'),url('/assets/fonts/olivare-base.otf') format('opentype'),url('/assets/fonts/olivare-base.ttf') format('truetype');font-display:swap}
-@font-face{font-family:'Marykate';src:url('/assets/fonts/marykate.woff2') format('woff2'),url('/assets/fonts/marykate.otf') format('opentype'),url('/assets/fonts/marykate.ttf') format('truetype');font-display:swap}
-body,button{font-family:Marykate,Figtree,system-ui,sans-serif}
-h1,h2,h3,.big,.hello,.list li,.cats .cat,.mail{font-family:'Olivare Base',Newsreader,Georgia,serif}
+:root{--font-head:'Olivare Base',Georgia,serif;--font-body:'Marykate',system-ui,sans-serif}
+*{font-family:var(--font-body)!important}
+body{font-size:17px}
+h1,h2,h3,.big,.hello,.mail,.list li,.lily span{font-family:var(--font-head)!important}
