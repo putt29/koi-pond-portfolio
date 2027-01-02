@@ -8,3 +8,4 @@ h1,h2,h3,h4,h5,h6,:is(h1,h2,h3,h4,h5,h6) *,.big,.hello,.lily span{font-family:va
 /* kedua font hanya punya Regular: cegah tebal tiruan pada judul */
 h1,h2,h3,h4,h5,h6,.lily span{font-weight:400}
 .panel h3:not(.big){font-size:1.2rem}
+.about-card h2{text-wrap:balance}
