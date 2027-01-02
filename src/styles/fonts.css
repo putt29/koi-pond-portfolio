@@ -1,4 +1,10 @@
-:root{--font-head:'Olivare Base',Georgia,serif;--font-body:'Marykate',system-ui,sans-serif}
+/* Rubik Spray Paint hanya untuk judul, Chelsea Market untuk isi. Lisensi OFL ada di folder font. */
+@font-face{font-family:'Rubik Spray Paint';src:url('/assets/fonts/rubik-spray-paint-regular.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'Chelsea Market';src:url('/assets/fonts/chelsea-market-regular.ttf') format('truetype');font-display:swap}
+:root{--font-heading:'Rubik Spray Paint',sans-serif;--font-body:'Chelsea Market',cursive}
 *{font-family:var(--font-body)!important}
 body{font-size:17px}
-h1,h2,h3,.big,.hello,.mail,.list li,.lily span{font-family:var(--font-head)!important}
+h1,h2,h3,h4,h5,h6,:is(h1,h2,h3,h4,h5,h6) *,.big,.hello,.lily span{font-family:var(--font-heading)!important}
+/* kedua font hanya punya Regular: cegah tebal tiruan pada judul */
+h1,h2,h3,h4,h5,h6,.lily span{font-weight:400}
+.panel h3:not(.big){font-size:1.2rem}
