@@ -19,38 +19,33 @@ export default function About() {
             </div>
           </div>
           <div className="slide">
-            <div className="panel">
+            <div className="panel p43">
               <h2>Skills &amp; Software</h2>
-              <div className="duo">
-                <ul className="list" data-stagger>{skills.map((s) => <li key={s}>{s}</li>)}</ul>
-                <ul className="soft" data-stagger>{software.map((s) => <li key={s.name}><img className="ico" src={s.icon} alt="" />{s.name}</li>)}</ul>
-              </div>
+              <ul className="bul" data-stagger>{skills.map((s) => <li key={s}>{s}</li>)}</ul>
+              <ul className="soft" data-stagger>{software.map((s) => <li key={s.name}><img className="ico" src={s.icon} alt="" />{s.name}</li>)}</ul>
             </div>
           </div>
           <div className="slide">
             <div className="panel">
-              <h2>Education</h2>
-              <div data-stagger>
-                <h3 className="big">STT Wastukancana</h3>
-                <p>Teknik Informatika</p>
-                <p>Semester 7</p>
-                <p>2023 – Present</p>
+              <h2>Education &amp; Experience</h2>
+              <div className="two" data-stagger>
+                <div>
+                  <h3 className="big">STT Wastukancana</h3>
+                  <p>Teknik Informatika</p>
+                  <p>Semester 7</p>
+                  <p>2023 – Present</p>
+                </div>
+                <div>
+                  <h3 className="big">{experience.role}</h3>
+                  <p>{experience.company}</p>
+                  <p>{experience.period}</p>
+                  <ol className="flow">{experience.points.map((p) => <li key={p}>{p}</li>)}</ol>
+                </div>
               </div>
             </div>
           </div>
           <div className="slide">
-            <div className="panel">
-              <h2>Experience</h2>
-              <div data-stagger>
-                <h3 className="big">{experience.role}</h3>
-                <p>{experience.company}</p>
-                <p>{experience.period}</p>
-                <ol className="flow">{experience.points.map((p) => <li key={p}>{p}</li>)}</ol>
-              </div>
-            </div>
-          </div>
-          <div className="slide">
-            <div className="panel">
+            <div className="panel p43">
               <div className="band"><img src="/assets/typography/contact.webp" alt="Contact" /></div>
               <h3>Résumé &amp; Contact</h3>
               <div className="socials" data-stagger>
@@ -70,7 +65,7 @@ export default function About() {
             </div>
           </div>
           <div className="slide">
-            <div className="panel play">
+            <div className="panel p43 play">
               <h2>My Playlist</h2>
               <div data-stagger>
                 <iframe title="My Playlist di Spotify" src={`https://open.spotify.com/embed/playlist/${playlist}`} height="352" loading="lazy" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
